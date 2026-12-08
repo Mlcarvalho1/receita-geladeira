@@ -23,6 +23,7 @@ export default async function Novo({ searchParams }: { searchParams: Promise<{ p
 
   return (
     <NovoProtocolo
+      key={`${sp.modelo ?? ""}-${sp.paciente ?? ""}`}
       medico={{ nomeExibicao: m.nomeExibicao, consultorio: m.consultorio, fusoPadrao: m.fusoPadrao }}
       paciente={pac ? { id: pac.id, nome: pac.nome, celular: pac.celular, temCpf: !!pac.cpfUltimos4Hmac, pesoKg: pac.pesoKg } : null}
       modelo={modelo?.spec ?? null}

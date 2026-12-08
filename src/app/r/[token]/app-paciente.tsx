@@ -40,9 +40,12 @@ export function AppPaciente(p: Props) {
   const [marcas, setMarcas] = useState<Record<string, Date | null>>(() => Object.fromEntries(p.doses.map((d) => [d.id, d.marcadoEm])));
   const [lembretes, setLembretes] = useState<"ativo" | "outro" | null>(null);
 
-  useEffect(() => {
+  // Dados novos do servidor (refresh) substituem as marcações locais.
+  const [base, setBase] = useState(p.doses);
+  if (base !== p.doses) {
+    setBase(p.doses);
     setMarcas(Object.fromEntries(p.doses.map((d) => [d.id, d.marcadoEm])));
-  }, [p.doses]);
+  }
 
   useEffect(() => {
     estadoPush(`/r/${p.token}`).then((e) => setLembretes(e === "ativo" ? "ativo" : "outro"));

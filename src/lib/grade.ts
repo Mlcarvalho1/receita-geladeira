@@ -31,7 +31,10 @@ export function montarDia(spec: Protocolo, doses: DoseLinha[], prn: PrnLinha[], 
   const slots: SlotDia[] = [];
   for (const h of spec.horarios) {
     if (!h.hora) continue;
-    const itens = doDia.filter((d) => d.horarioId === h.id);
+    const ordem = h.itens.map((i) => i.id);
+    const itens = doDia
+      .filter((d) => d.horarioId === h.id)
+      .sort((a, b) => ordem.indexOf(a.itemId) - ordem.indexOf(b.itemId));
     if (!itens.length) continue;
     slots.push({
       horarioId: h.id,

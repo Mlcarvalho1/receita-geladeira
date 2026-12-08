@@ -2,6 +2,7 @@
 
 import { TZDate } from "@date-fns/tz";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { enviarProtocolo, salvarModelo, validarJson, type ResultadoEnvio } from "@/app/app/actions";
 import { chip } from "@/lib/cores";
@@ -36,6 +37,7 @@ function paraInstante(local: string, fuso: string) {
 }
 
 export function NovoProtocolo({ medico, paciente, modelo, modelos, importar }: Props) {
+  const router = useRouter();
   const [passo, setPasso] = useState(1);
 
   // passo 1
@@ -201,7 +203,7 @@ export function NovoProtocolo({ medico, paciente, modelo, modelos, importar }: P
                     {copiado ? "Instrução copiada" : "Copiar instrução para o Claude"}
                   </button>
                   {modelos.length > 0 && (
-                    <select className="campo w-auto" defaultValue="" onChange={(e) => e.target.value && (location.href = `/app/novo?modelo=${e.target.value}${paciente ? `&paciente=${paciente.id}` : ""}`)}>
+                    <select className="campo w-auto" defaultValue="" onChange={(e) => e.target.value && router.push(`/app/novo?modelo=${e.target.value}${paciente ? `&paciente=${paciente.id}` : ""}`)}>
                       <option value="">Usar um modelo…</option>
                       {modelos.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
                     </select>
