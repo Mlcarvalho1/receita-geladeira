@@ -1,0 +1,14 @@
+# Postgres só para desenvolvimento local. Em produção o banco é um serviço do Dokploy.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: receita
+      POSTGRES_PASSWORD: receita
+      POSTGRES_DB: receita
+    ports:
+      - "5433:5432"
+    volumes:
+      - receita-db:/var/lib/postgresql/data
+volumes:
+  receita-db:

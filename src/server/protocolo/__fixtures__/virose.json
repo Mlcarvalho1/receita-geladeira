@@ -1,0 +1,41 @@
+{
+  "app": "receita-de-geladeira",
+  "versao": 1,
+  "protocolo": "Virose Plus HCQ",
+  "duracao": { "min_dias": 4, "max_dias": 7, "texto": "de 4 a 7 dias, conforme a reavaliação" },
+  "horarios": [
+    { "id": "acordar", "hora": "07:00", "quando": "Ao acordar", "itens": [
+      { "id": "doxy", "nome": "Doxiciclina 100 mg", "detalhe": "com bastante água", "cor": "p" }
+    ]},
+    { "id": "cafe", "hora": "09:00", "quando": "Café", "itens": [
+      { "id": "vitc", "nome": "Vitamina C 1 g + Fluimucil 600 mg", "detalhe": "batidos juntos", "cor": "o" },
+      { "id": "famo", "nome": "Famotidina 40 mg", "cor": "g" },
+      { "id": "amb", "nome": "Ambroxol 10 mL", "detalhe": "mesmo sem tosse", "cor": "t" },
+      { "id": "vit", "nome": "Vitergan Zinco PL", "detalhe": "depois de comer; só se estiver sem enjoo", "cor": "m" },
+      { "id": "vitd", "nome": "Vitamina D 50.000 UI", "dias": [1], "cor": "v" }
+    ]},
+    { "id": "almoco", "hora": "13:00", "quando": "Almoço", "itens": [
+      { "id": "amb", "nome": "Ambroxol 10 mL", "detalhe": "mesmo sem tosse", "cor": "t" },
+      { "id": "vit", "nome": "Vitergan Zinco PL", "detalhe": "depois de comer; só se estiver sem enjoo", "cor": "m" }
+    ]},
+    { "id": "anoitecer", "hora": "18:00", "quando": "Anoitecer", "itens": [
+      { "id": "doxy", "nome": "Doxiciclina 100 mg", "detalhe": "com bastante água", "cor": "p" },
+      { "id": "mela", "nome": "Melatonina 10 mg", "cor": "i" }
+    ]},
+    { "id": "jantar", "hora": "20:00", "quando": "Jantar", "itens": [
+      { "id": "iver", "nome": "Ivermectina 6 mg", "dose": { "demais": "5 comprimidos" }, "cor": "b" },
+      { "id": "vitc", "nome": "Vitamina C 1 g + Fluimucil 600 mg", "detalhe": "batidos juntos", "cor": "o" },
+      { "id": "famo", "nome": "Famotidina 40 mg", "cor": "g" },
+      { "id": "amb", "nome": "Ambroxol 10 mL", "detalhe": "mesmo sem tosse", "cor": "t" }
+    ]},
+    { "id": "posjantar", "hora": "20:30", "quando": "Após o jantar", "itens": [
+      { "id": "hcq", "nome": "Hidroxicloroquina 400 mg", "dose": { "1": "2 comprimidos, só no 1º dia", "demais": "1 comprimido" }, "cor": "b" },
+      { "id": "vit", "nome": "Vitergan Zinco PL", "detalhe": "depois de comer; só se estiver sem enjoo", "cor": "m" }
+    ]},
+    { "id": "diatodo", "hora": null, "quando": "Dia todo", "itens": [
+      { "id": "melagriao", "nome": "Melagrião spray", "vezes": { "min": 4, "max": 6 } }
+    ]}
+  ],
+  "regras": ["Vitergan só se estiver sem enjoo.", "Não usar paracetamol (Tylenol)."],
+  "sinais_alerta": ["falta de ar", "oxímetro 91% ou menos", "dor no peito", "desmaio", "vômitos", "inchaço no rosto"]
+}

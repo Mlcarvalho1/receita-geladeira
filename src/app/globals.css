@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Tokens do design (example/Receita app do médico e do paciente.html) */
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --color-fundo: #F6F8F9;
+  --color-texto: #14191E;
+  --color-texto-2: #29343D;
+  --color-suave: #3D4E5C;
+  --color-mudo: #52677A;
+  --color-borda: #D1D9E0;
+  --color-borda-forte: #B4BFC9;
+  --color-cinza: #F0F2F5;
+
+  --color-azul: #006DCC;
+  --color-azul-escuro: #00539C;
+  --color-azul-claro: #E6F3FF;
+  --color-azul-borda: #B2DDFF;
+  --color-azul-texto: #003666;
+
+  --color-verde: #226614;
+  --color-verde-claro: #E4FAE1;
+  --color-verde-texto: #1A4D0F;
+
+  --color-vermelho-claro: #FFE6E6;
+  --color-vermelho-borda: #F3AAAA;
+  --color-vermelho-texto: #800D0D;
+
+  --color-laranja-claro: #FFF5E6;
+  --color-laranja-borda: #FFD18C;
+  --color-laranja-texto: #734500;
+}
+
+@layer base {
+  html { background: var(--color-fundo); color: var(--color-texto); }
+  body { font-size: 16px; line-height: 1.45; }
+  a { color: var(--color-azul); }
+  a:hover { color: var(--color-azul-escuro); }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-4 font-semibold no-underline transition-colors disabled:cursor-default disabled:opacity-50;
+}
+@utility tag {
+  @apply inline-block shrink-0 rounded-[9px] border px-[9px] py-[3px] text-[13px] font-bold;
+}
+
+@layer components {
+  .btn-primario { @apply btn bg-azul text-white hover:bg-azul-escuro hover:text-white; }
+  .btn-secundario { @apply btn border-[1.5px] border-borda-forte bg-white text-texto hover:bg-cinza hover:text-texto; }
+  .btn-perigo { @apply btn border-[1.5px] border-vermelho-borda bg-white text-vermelho-texto hover:bg-vermelho-claro; }
+  .cartao { @apply rounded-[14px] border border-borda bg-white; }
+  .campo {
+    @apply min-h-11 w-full rounded-[10px] border-[1.5px] border-borda-forte bg-white px-3 text-base outline-none focus:border-azul;
+  }
+  .rotulo { @apply mb-1 block text-sm font-semibold text-suave; }
+  .tag-sintoma { @apply tag border-vermelho-borda bg-vermelho-claro text-vermelho-texto; }
+  .tag-atraso { @apply tag border-laranja-borda bg-laranja-claro text-laranja-texto; }
+  .tag-neutra { @apply tag border-borda-forte bg-cinza text-texto-2; }
+  .tag-ok { @apply tag border-[#9FD996] bg-verde-claro text-verde-texto; }
+}
